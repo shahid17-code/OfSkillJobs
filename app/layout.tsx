@@ -1,3 +1,4 @@
+
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Script from "next/script";
@@ -9,12 +10,12 @@ export const metadata = {
   icons: {
     icon: "/favicon.png",
   },
-  // ✅ Add hreflang for India targeting
+  // Add hreflang for India targeting
   alternates: {
     canonical: "https://ofskilljobs.vercel.app",
     languages: {
-      "en-in": "/",      // English (India)
-      "en": "/",         // English (general – fallback)
+      "en-in": "/",
+      "en": "/",
     },
   },
 };
@@ -30,21 +31,34 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
+  const GA_MEASUREMENT_ID =
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
 
   return (
     <html lang="en">
       <head>
+        {/* Google Site Verification */}
         <meta
           name="google-site-verification"
           content="qm2YrHvpcQ_F74UybKmfe7o45J8pmqKpgcwog4bJR-c"
         />
+
+        {/* Google AdSense */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7669953993246497"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+
+        {/* Google Analytics */}
         {GA_MEASUREMENT_ID && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
               strategy="afterInteractive"
             />
+
             <Script id="google-analytics" strategy="afterInteractive">
               {`
                 window.dataLayer = window.dataLayer || [];
@@ -56,9 +70,20 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body style={{ margin: 0, background: "#f8fafc", fontFamily: "Inter, system-ui, sans-serif" }}>
+
+      <body
+        style={{
+          margin: 0,
+          background: "#f8fafc",
+          fontFamily: "Inter, system-ui, sans-serif",
+        }}
+      >
         <Navbar />
-        <main style={{ minHeight: "80vh", padding: "20px" }}>{children}</main>
+
+        <main style={{ minHeight: "80vh", padding: "20px" }}>
+          {children}
+        </main>
+
         <footer
           style={{
             background: "#0f172a",
@@ -77,12 +102,27 @@ export default function RootLayout({
               marginBottom: "16px",
             }}
           >
-            <Link href="/about" style={footerLinkStyle}>About</Link>
-            <Link href="/contact" style={footerLinkStyle}>Contact</Link>
-            <Link href="/privacy" style={footerLinkStyle}>Privacy</Link>
-            <Link href="/terms" style={footerLinkStyle}>Terms</Link>
-            <Link href="/blog" style={footerLinkStyle}>Blog</Link>
+            <Link href="/about" style={footerLinkStyle}>
+              About
+            </Link>
+
+            <Link href="/contact" style={footerLinkStyle}>
+              Contact
+            </Link>
+
+            <Link href="/privacy" style={footerLinkStyle}>
+              Privacy
+            </Link>
+
+            <Link href="/terms" style={footerLinkStyle}>
+              Terms
+            </Link>
+
+            <Link href="/blog" style={footerLinkStyle}>
+              Blog
+            </Link>
           </div>
+
           <div
             style={{
               fontSize: "12px",
@@ -93,8 +133,14 @@ export default function RootLayout({
               flexWrap: "wrap",
             }}
           >
-            <span>© 2026 OfSkillJob – Show Skills. Get Hired.</span>
-            <a href="mailto:ofskilljobs@gmail.com" style={footerLinkStyle}>
+            <span>
+              © 2026 OfSkillJob – Show Skills. Get Hired.
+            </span>
+
+            <a
+              href="mailto:ofskilljobs@gmail.com"
+              style={footerLinkStyle}
+            >
               ofskilljobs@gmail.com
             </a>
           </div>
